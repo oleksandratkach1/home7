@@ -1,4 +1,7 @@
 from math import gcd
+import sys
+import io
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
 class RationalError(ZeroDivisionError):
     pass
@@ -11,7 +14,7 @@ class Rational:
         if isinstance(n, str):
             n, d = (int(x) for x in n.split('/')) if '/' in n else (int(n), 1)
         if d == 0:
-            raise RationalError("Знаменник не може бути нулем")
+            raise RationalError("Denominator cannot be zero")
         if d < 0:
             n, d = -n, -d
         g = gcd(abs(n), abs(d))
@@ -20,7 +23,7 @@ class Rational:
     def _to_r(self, other):
         if isinstance(other, Rational): return other
         if isinstance(other, int): return Rational(other)
-        raise RationalValueError(f"Неприпустимий тип: {type(other)}")
+        raise RationalValueError(f"Invalid type: {type(other)}")
 
     def __add__(self, other):
         o = self._to_r(other)
@@ -29,6 +32,8 @@ class Rational:
     def __radd__(self, other): return self.__add__(other)
 
     def __repr__(self): return str(self.n) if self.d == 1 else f"{self.n}/{self.d}"
+
+    def value(self): return self.n / self.d
 
 
 class RationalList:
@@ -44,7 +49,7 @@ class RationalList:
         elif isinstance(x, int):
             self._data.append(Rational(x))
         else:
-            raise RationalValueError(f"Неприпустимий тип: {type(x)}")
+            raise RationalValueError(f"Invalid type: {type(x)}")
 
     def __getitem__(self, i): return self._data[i]
 
@@ -54,7 +59,7 @@ class RationalList:
         elif isinstance(val, int):
             self._data[i] = Rational(val)
         else:
-            raise RationalValueError(f"Неприпустимий тип: {type(val)}")
+            raise RationalValueError(f"Invalid type: {type(val)}")
 
     def __len__(self): return len(self._data)
 
@@ -91,9 +96,9 @@ def parse_file(filename):
                     try:
                         rl += Rational(token)
                     except RationalError as e:
-                        print(f"Помилка: {e}")
+                        print(f"Error: {e}")
     except FileNotFoundError:
-        print(f"Файл {filename} не знайдено")
+        print(f"File {filename} not found")
     return rl
 
 
@@ -106,4 +111,4 @@ except RationalValueError as e:
 for fname in ["input01.txt", "input02.txt", "input03.txt"]:
     rl = parse_file(fname)
     s = rl.sum()
-    print(f"{fname}: сума = {s} ≈ {s():.4f}, кількість = {len(rl)}")
+    print(f"{fname}: sum = {s} ~ {s.value():.4f}, count = {len(rl)}")

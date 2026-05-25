@@ -1,0 +1,7 @@
+﻿RationalValueError: Invalid type: <class 'str'>
+File input01.txt not found
+input01.txt: sum = 0 ~ 0.0000, count = 0
+File input02.txt not found
+input02.txt: sum = 0 ~ 0.0000, count = 0
+File input03.txt not found
+input03.txt: sum = 0 ~ 0.0000, count = 0
